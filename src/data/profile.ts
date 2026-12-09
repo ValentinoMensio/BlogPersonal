@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
 		role: 'Desarrollador Full Stack · Arquitectura backend',
 		context: 'Producto propio. Repositorio privado.',
 		problem:
-			'Las pymes suelen combinar planillas, un sistema de caja y otro de facturación que no conversan entre sí. Gestión busca una base única y reutilizable para ventas, stock, caja, facturación y finanzas, que se adapte a cada negocio sin mantener un fork por cliente.',
+			'El enfoque es crear un sistema modular único que luego sea adaptado de forma personalizada a las necesidades de cada cliente, buscando un enfoque minimalista en funciones, ya que la sobreadministración también es ineficiente.',
 		solution: [
 			'Diseñé el backend como monolito modular con 19 módulos de dominio (ventas, inventario, POS, facturación, fiscal, cuentas corrientes, tesorería, consignación, etc.) que colaboran sólo mediante contratos públicos, verificados con pruebas de arquitectura.',
 			'Resolví reintentos y fallos parciales con idempotencia persistente, transacciones acotadas, outbox con worker y un checkout POS reanudable que no duplica cobros ante una respuesta perdida.',
