@@ -54,7 +54,7 @@ export const PROJECTS: Project[] = [
 		role: 'Desarrollador Full Stack · Arquitectura backend',
 		context: 'Producto propio. Repositorio privado.',
 		problem:
-			'El enfoque es crear un sistema modular único que luego sea adaptado de forma personalizada a las necesidades de cada cliente, buscando un enfoque minimalista en funciones, ya que la sobreadministración también es ineficiente.',
+			'Cada negocio necesita un sistema adaptado a su forma de trabajar, pero desarrollar uno a medida para cada cliente no escala, y los sistemas genéricos suelen cargar con funciones que nadie usa: la sobreadministración también es ineficiente. Faltaba una base modular única que pudiera personalizarse para cada cliente manteniendo sólo las funciones que realmente necesita.',
 		solution: [
 			'Diseñé el backend como monolito modular con 19 módulos de dominio (ventas, inventario, POS, facturación, fiscal, cuentas corrientes, tesorería, consignación, etc.) que colaboran sólo mediante contratos públicos, verificados con pruebas de arquitectura.',
 			'Resolví reintentos y fallos parciales con idempotencia persistente, transacciones acotadas, outbox con worker y un checkout POS reanudable que no duplica cobros ante una respuesta perdida.',
