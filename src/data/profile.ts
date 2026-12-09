@@ -75,7 +75,7 @@ export const PROJECTS: Project[] = [
 		stack: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Alembic', 'React', 'TypeScript', 'TanStack Query', 'OpenAPI', 'Docker', 'MinIO', 'Pytest', 'Playwright'],
 		caseUrl: '/blog/gestion-arquitectura-modular/',
 		featured: true,
-		image: { src: GestionShot, alt: 'Venta en el mostrador de Gestión v0.10.0 con datos ficticios' },
+		image: { src: GestionShot, alt: 'Venta en el mostrador de Gestión v0.11.36 con datos ficticios' },
 	},
 	{
 		slug: 'granalia',

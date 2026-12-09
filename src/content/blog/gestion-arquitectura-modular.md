@@ -90,9 +90,9 @@ En POS, el alcance operativo implementado contempla **efectivo y transferencia b
 
 ### Una interfaz sobre hechos del servidor
 
-![Cobro en el mostrador de Gestión v0.10.0: total calculado por el servidor, medios de pago habilitados para la caja, importe recibido y vuelto](../../assets/Gestion/pos-cobro.webp)
+![Cobro en el mostrador de Gestión v0.11.36: total calculado por el servidor, medios de pago habilitados para la caja, importe recibido y vuelto](../../assets/Gestion/pos-cobro.webp)
 
-La captura proviene de un entorno de demostración aislado de la v0.10.0, con datos exclusivamente ficticios: productos, marcas, proveedoras e imágenes fueron inventados para este artículo. No muestra operaciones ni datos de ningún cliente.
+La captura proviene de un entorno de demostración aislado de la v0.11.36, con datos exclusivamente ficticios: productos, marcas, proveedoras e imágenes fueron inventados para este artículo. No muestra operaciones ni datos de ningún cliente.
 
 El trabajo de interfaz acompaña al modelo: el contexto comercial, los artículos y los totales deben representar el estado que reconoce el backend, no una segunda interpretación del negocio calculada en el navegador.
 
@@ -173,9 +173,9 @@ Cada cambio siguió el mismo circuito: issue, rama, pull request con tests y una
 
 ### Recorrido por la versión en producción
 
-Las capturas siguientes son de la v0.10.0, la primera versión en producción, corriendo en un entorno de demostración aislado, con un inventario ficticio de una tienda de ropa infantil: los productos, las marcas, las proveedoras y las ilustraciones de las prendas son inventados. Muestran las mismas pantallas que usa el cliente, sin exponer sus datos.
+Las capturas siguientes son de la v0.11.36, la versión que hoy corre en producción, en un entorno de demostración aislado, con un inventario ficticio de una tienda de ropa infantil: los productos, las marcas, las proveedoras y las ilustraciones de las prendas son inventados. Muestran las mismas pantallas que usa el cliente, sin exponer sus datos.
 
-**Venta en el mostrador.** La cajera escanea la etiqueta con una lectora o con la cámara del celular; cada código suma una unidad al carrito y el servidor recalcula el total con la lista de precios de la caja.
+**Venta en el mostrador.** La cajera escanea la etiqueta con una lectora o con la cámara del celular; cada código suma una unidad al carrito y el servidor recalcula el total con la lista de precios de la caja. Se puede aplicar un descuento por línea o sobre el total.
 
 ![Venta en curso en el mostrador de Gestión: tres prendas escaneadas con imagen, talle, edad y precio, y el total calculado por el servidor](../../assets/Gestion/pos-venta.webp)
 
@@ -187,15 +187,27 @@ Las capturas siguientes son de la v0.10.0, la primera versión en producción, c
 
 ![Cierre de caja con arqueo: fondo inicial, ventas en efectivo, efectivo esperado y efectivo contado sin diferencia](../../assets/Gestion/pos-cierre.webp)
 
-**Catálogo con atributos e imágenes.** Cada prenda es un producto con su variante; el nombre de la variante se arma con los atributos de la empresa (talle, edad, sexo) y las imágenes aparecen en listados, buscador y mostrador.
+**Catálogo con atributos e imágenes.** Cada prenda es un producto con su variante; el nombre de la variante se arma con los atributos de la empresa (talle, edad, sexo), el listado muestra la letra de su código de precio y las imágenes aparecen en listados, buscador y mostrador.
 
 ![Listado de productos con miniaturas, marca, categoría y filtros](../../assets/Gestion/catalogo-productos.webp)
 
-![Ficha de producto con datos, historial de auditoría y galería de imágenes](../../assets/Gestion/catalogo-producto.webp)
+![Ficha de producto con datos, precio de venta por letra, historial de auditoría y galería de imágenes](../../assets/Gestion/catalogo-producto.webp)
 
-**Etiquetas con código de barras.** Las etiquetas se generan con el precio vigente de la lista elegida y un código Code 128 que después lee el mostrador. Se descargan como imágenes al ancho exacto del cabezal de la impresora térmica.
+**Precios por código.** Cada letra tiene un monto en la lista de precios y las prendas siguen a su letra: cambiar el monto de una letra, o subir todas un porcentaje, reprecia todas las prendas que la usan sin tocarlas una por una. Opcionalmente, cada monto puede quedar referido a una cotización del dólar.
 
-![Impresión de etiquetas de precio con nombre, variante, precio y código de barras, agrupadas de a diez por imagen](../../assets/Gestion/etiquetas.webp)
+![Códigos de precio: cada letra con su descripción, monto en la lista y cantidad de productos que la usan](../../assets/Gestion/codigos-precio.webp)
+
+**Recepción de prendas.** Una fila por prenda, con tipo, detalle, marca, atributos y letra; el precio sale de la letra. Al confirmar, cada prenda queda dada de alta como producto con su variante, en stock a nombre de la consignante o como stock propio.
+
+![Recibir prendas de una consignante: filas con tipo, detalle, marca, edad, sexo, letra y precio, y el total a precio de venta](../../assets/Gestion/recibir-prendas.webp)
+
+**Stock disponible.** El listado de existencias muestra qué es cada prenda, su letra, precio, fecha de carga y si es propia o consignada, con los mismos filtros que el resto del programa y orden por cualquier columna.
+
+![Stock disponible con fecha de carga, artículo, letra, precio, categoría, marca, atributos y proveedor de cada prenda](../../assets/Gestion/stock-disponible.webp)
+
+**Etiquetas con código de barras.** Las etiquetas se generan con el precio vigente de la lista elegida, la letra del código de precio y un código Code 128 que después lee el mostrador. Se imprimen directo por Bluetooth en una impresora térmica portátil desde Chrome, o se descargan como imágenes al ancho exacto de su cabezal.
+
+![Impresión de etiquetas con nombre, talle, letra del código de precio y código de barras, agrupadas de a diez por imagen](../../assets/Gestion/etiquetas.webp)
 
 **Consignación.** El stock consignado se muestra separado del propio, por consignante, con lo recibido, vendido, devuelto y disponible. La liquidación toma las ventas del período, aplica el porcentaje acordado y deja la deuda con la consignante en Cuentas a pagar.
 
