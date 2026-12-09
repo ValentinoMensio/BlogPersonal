@@ -2,7 +2,7 @@
 title: 'Gestión: arquitectura modular para procesos empresariales consistentes'
 description: 'Diseño de un producto con FastAPI, React y PostgreSQL: límites de dominio, contratos OpenAPI, idempotencia, POS reanudable y pruebas automatizadas.'
 pubDate: 'Nov 09 2026'
-updatedDate: 'Nov 25 2026'
+updatedDate: 'Dec 09 2026'
 heroImage: '../../assets/Gestion/pos-venta.webp'
 heroImageZoom: true
 ---
@@ -11,9 +11,9 @@ Gestión es un producto empresarial modular y reutilizable que desarrollo para c
 
 Una venta, una entrega, una factura, una deuda y un cobro están relacionados, pero no son el mismo hecho. Modelarlos como si fueran una única operación vuelve difíciles las entregas parciales, las anulaciones y la recuperación ante errores. Esa separación es el punto de partida del proyecto.
 
-> **Actualización 25/11/2026:** Gestión pasó a producción. La versión v0.10.0 opera en un showroom de indumentaria infantil que vende en consignación; el detalle está en [Gestión en producción](#gestión-en-producción).
+> **Actualización 09/12/2026:** Gestión está en producción desde el 25/11/2026 en un showroom de indumentaria infantil que vende en consignación. La instalación corre la v0.11.36, después de 37 versiones de la línea v0.11 surgidas del uso diario; la rama principal llegó a la v0.13.0 con reportes, costos, producción y calidad. El detalle está en [Gestión en producción](#gestión-en-producción) y en [Estado actual](#estado-actual-y-evolución-prevista).
 >
-> Este caso presenta decisiones de ingeniería y capacidades revisadas a noviembre de 2026. El repositorio es privado: no se publica código interno ni documentación confidencial. Gestión y [Granalia](/blog/granalia-sistema-facturacion/) son proyectos diferentes; las experiencias productivas de Granalia no acreditan el estado de Gestión.
+> Este caso presenta decisiones de ingeniería y capacidades revisadas a diciembre de 2026. El repositorio es privado: no se publica código interno ni documentación confidencial. Gestión y [Granalia](/blog/granalia-sistema-facturacion/) son proyectos diferentes; las experiencias productivas de Granalia no acreditan el estado de Gestión.
 
 ## Objetivos del producto
 
@@ -73,12 +73,18 @@ La ventaja no es solamente autocompletar tipos: un cambio en el backend tiene un
 La revisión del código, contratos y pruebas confirma implementación para estos grupos de procesos, con distintos niveles de validación:
 
 - **Base organizacional:** empresas, locales, usuarios, permisos, clientes y proveedores.
-- **Catálogo y precios:** productos, variantes, presentaciones, listas, vigencias, reglas, descuentos y edición masiva.
+- **Catálogo y precios:** productos, variantes, presentaciones con nombre, listas, vigencias, reglas, descuentos, edición masiva, códigos de precio por letra con un dólar de referencia y stock en unidad base y unidad física (por ejemplo, kilos y bolsas).
 - **Gestión comercial:** acuerdos, cotizaciones, pedidos y ventas con confirmación, cancelación y snapshots.
 - **Abastecimiento y stock:** órdenes de compra, recepciones, documentos de proveedor, depósitos, ubicaciones, lotes, reservas, movimientos y conteos.
 - **Logística:** preparación, remitos, despacho, entrega, rechazos y devoluciones.
 - **Facturación y fiscal:** documentos, numeración, emisión, archivos y solicitudes de autorización fiscal; existe un adaptador ARCA para WSAA y WSFEv1.
-- **Finanzas y POS:** cuentas corrientes, cobranzas, pagos a proveedores, imputaciones, antigüedad de saldos, reversas compensatorias, cuentas de tesorería, cajas, sesiones y checkout reanudable.
+- **Finanzas y POS:** cuentas corrientes, cobranzas, retenciones sufridas en cobranzas, pagos a proveedores, imputaciones, antigüedad de saldos, reversas compensatorias, cuentas de tesorería, cajas, sesiones y checkout reanudable.
+- **Reportes:** ventas (con kilos y porcentajes), compras, finanzas, inventario y producción, con comparación contra otro período y tendencias mensuales, más el Libro IVA Ventas y Compras conciliable con «Mis Comprobantes» de ARCA.
+- **Costos:** costo promedio, stock valorizado, margen real y rotación en pesos.
+- **Producción y calidad:** recetas y órdenes de producción con su costo, lotes obligatorios con trazabilidad, MRP con reservas, faltantes y necesidades de compra, y planes de control con inspección de ingresos.
+- **Importación:** consignación por planilla (mercadería y saldos a consignantes) e historial de ventas y compras del sistema de origen, con su costo histórico, para que los reportes arranquen con datos.
+
+Reportes, costos, producción, calidad e importación están en la rama principal (v0.13.0) y todavía no forman parte de ninguna instalación productiva.
 
 En POS, el alcance operativo implementado contempla **efectivo y transferencia bancaria**. La existencia de un catálogo extensible de medios de pago no significa que estén integradas tarjetas, billeteras, cheques o pagos divididos.
 
@@ -132,7 +138,7 @@ La estrategia combina capas de pruebas que responden preguntas diferentes:
 
 GitHub Actions ejecuta lint, comprobaciones de tipos, tests, builds y controles de sincronización del contrato y del cliente generado. La cobertura Python se combina entre trabajos antes de aplicar el umbral configurado. Un umbral o una meta de cobertura no son una medición del resultado actual, por lo que no presento porcentajes como logro del proyecto.
 
-En la revisión de este artículo, la ejecución de CI correspondiente al commit inspeccionado de `main` figura como exitosa. Es evidencia de los controles de esa ejecución, no una certificación de todos los escenarios de negocio. No ejecuté nuevamente la suite completa de Gestión para preparar esta publicación.
+Desde fines de noviembre de 2026 GitHub Actions no ejecuta los trabajos del repositorio por falta de minutos de la cuenta, así que no presento ejecuciones recientes de CI como evidencia. La suite suma hoy más de 4.900 tests entre backend, frontend y E2E; contarlos no equivale a certificar todos los escenarios de negocio, y no ejecuté nuevamente la suite completa para preparar esta publicación.
 
 ## Gestión en producción
 
@@ -154,11 +160,20 @@ Poner el sistema frente a usuarias reales ordenó las prioridades. Entre las ver
 - **Atributos configurables:** talle, color u otros atributos definidos por empresa, que arman el nombre de cada variante y permiten filtrar e importar.
 - **Alta rápida:** crear un producto con su precio de venta en una sola operación atómica desde el formulario.
 
+Después de la puesta en producción, el uso diario marcó el ritmo: la línea v0.11 sumó 37 versiones en dos semanas, cada una desplegada con el mismo script de actualización. Entre otras cosas:
+
+- **Precios por código:** cada prenda lleva una letra que define su precio a partir de un dólar de referencia, y el código aparece en la etiqueta.
+- **Recepción de prendas:** «Recibir prendas» carga mercadería consignada y propia con su código de precio, tipo y marca, y permite crear una marca nueva sin salir de la pantalla.
+- **Stock disponible:** cada prenda con su código, precio, fecha de carga y origen (propio o consignado), con filtros uniformes en todo el programa, orden por columna y cambio de ubicación.
+- **Etiquetas por Bluetooth:** impresión y calibración directa en una impresora térmica portátil, con un diseño de etiqueta propio del negocio.
+- **Consignantes:** listado de prendas de cada acuerdo descargable en PDF; una prenda única vendida se archiva sola y una devolución la reactiva.
+- **Mostrador:** descuento sobre el total del carrito.
+
 Cada cambio siguió el mismo circuito: issue, rama, pull request con tests y una versión etiquetada.
 
 ### Recorrido por la versión en producción
 
-Las capturas siguientes son de la v0.10.0 corriendo en un entorno de demostración aislado, con un inventario ficticio de una tienda de ropa infantil: los productos, las marcas, las proveedoras y las ilustraciones de las prendas son inventados. Muestran las mismas pantallas que usa el cliente, sin exponer sus datos.
+Las capturas siguientes son de la v0.10.0, la primera versión en producción, corriendo en un entorno de demostración aislado, con un inventario ficticio de una tienda de ropa infantil: los productos, las marcas, las proveedoras y las ilustraciones de las prendas son inventados. Muestran las mismas pantallas que usa el cliente, sin exponer sus datos.
 
 **Venta en el mostrador.** La cajera escanea la etiqueta con una lectora o con la cámara del celular; cada código suma una unidad al carrito y el servidor recalcula el total con la lista de precios de la caja.
 
@@ -226,11 +241,13 @@ Los perfiles permiten seleccionar módulos sin eliminar su historia ni mantener 
 
 **Evidencia de ejecución acotada:** además del CI consultado, existe aceptación registrada de un conjunto de comandos POS con backend y PostgreSQL reales, datos sintéticos, recuperación de respuestas perdidas y recorridos en móvil, tablet y escritorio, en temas claro y oscuro. Esa evidencia no cubre el checkout completo ni certifica la aceptación visual de toda la aplicación.
 
-**En producción:** desde noviembre de 2026, v0.10.0 en un comercio minorista con POS, catálogo, stock, consignación y comprobantes internos ([detalle](#gestión-en-producción)).
+**En producción:** desde noviembre de 2026 en un comercio minorista con POS, catálogo, stock, consignación y comprobantes internos; hoy corre la v0.11.36 ([detalle](#gestión-en-producción)).
 
-**Pendiente de validación:** aceptación integrada y visual de los workflows que ese cliente no usa (logística, compras, facturación fiscal, cuentas corrientes completas) y homologación fiscal con ARCA. No atribuyo métricas comerciales que no estén demostradas.
+**Implementado en la rama principal, sin uso productivo:** reportes y Libro IVA, costos, producción con lotes y MRP, calidad, retenciones e importadores (v0.13.0). Están cubiertos por tests, pero ningún cliente los usa todavía.
 
-**Planificado:** manufactura, costeo industrial, reporting ampliado, operación offline/PWA, perfiles comerciales finales e integraciones bancarias. La conciliación bancaria, pagos divididos y medios de pago integrados tampoco deben inferirse de la infraestructura existente. Las ampliaciones de recuperación financiera tienen diseño aprobado en ciertos alcances, pero eso no las convierte en funcionalidades disponibles.
+**Pendiente de validación:** aceptación integrada y visual de los workflows que ese cliente no usa (logística, compras, facturación fiscal, cuentas corrientes completas, reportes, costos y producción) y homologación fiscal con ARCA. No atribuyo métricas comerciales que no estén demostradas.
+
+**Planificado:** operación offline/PWA, perfiles comerciales finales e integraciones bancarias. La conciliación bancaria, pagos divididos y medios de pago integrados tampoco deben inferirse de la infraestructura existente. Las ampliaciones de recuperación financiera tienen diseño aprobado en ciertos alcances, pero eso no las convierte en funcionalidades disponibles.
 
 ## Conclusiones y aprendizajes
 
