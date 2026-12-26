@@ -4,14 +4,14 @@ import type { ImageMetadata } from 'astro';
 import GestionShot from '../assets/Gestion/pos-venta.webp';
 import GranaliaShot from '../assets/Granalia/panel_gestion.png';
 
-export const ROLE_TITLE = 'Desarrollador Full Stack · Backend';
+export const ROLE_TITLE = 'Desarrollador Full Stack con foco en backend';
 export const LOCATION = 'Córdoba, Argentina';
 export const AVAILABILITY = 'Abierto a oportunidades Full Stack / Backend · remoto o híbrido';
 
 export const QUICK_FACTS = [
-	{ label: 'Rol', value: 'Full Stack con foco en backend y arquitectura' },
+	{ label: 'Rol', value: 'Full Stack con foco en backend' },
 	{ label: 'Formación', value: 'Analista en Computación (FAMAF · UNC) · Licenciatura en curso' },
-	{ label: 'Experiencia', value: '2 sistemas propios en producción para clientes reales, 1 producto SaaS y proyectos en equipo con Scrum' },
+	{ label: 'Experiencia', value: '2 sistemas en producción para clientes reales, 1 producto SaaS propio ya cerrado y proyectos en equipo con Scrum' },
 	{ label: 'Stack principal', value: 'Python, FastAPI, PostgreSQL, React, TypeScript, Docker' },
 	{ label: 'Ubicación', value: 'Córdoba, Argentina · remoto o híbrido' },
 	{ label: 'Idiomas', value: 'Español nativo · Inglés básico (en formación)' },
@@ -19,9 +19,9 @@ export const QUICK_FACTS = [
 
 export const HIGHLIGHTS = [
 	{ value: '2', label: 'sistemas en producción', detail: 'usados a diario por clientes reales' },
-	{ value: '25', label: 'módulos de dominio', detail: 'en el monolito modular de Gestión' },
-	{ value: '6.500+', label: 'tests automatizados', detail: 'unitarios, integración, contratos y E2E' },
-	{ value: 'ARCA', label: 'facturación fiscal', detail: 'Factura A y notas de crédito con CAE en producción' },
+	{ value: '25', label: 'módulos', detail: 'en el monolito modular de Gestión' },
+	{ value: '6.500+', label: 'tests escritos', detail: 'unitarios, integración, contratos y E2E' },
+	{ value: 'ARCA', label: 'facturación fiscal', detail: 'Factura A y notas de crédito con CAE, en Granalia' },
 ];
 
 export type Project = {
@@ -51,24 +51,24 @@ export const PROJECTS: Project[] = [
 		period: 'Julio 2026 – actualidad',
 		status: 'production',
 		statusLabel: 'En producción · v1.17.1',
-		role: 'Desarrollador Full Stack · Arquitectura backend',
+		role: 'Desarrollador Full Stack',
 		context: 'Producto propio. Repositorio privado.',
 		problem:
 			'Cada negocio necesita un sistema adaptado a su forma de trabajar, pero desarrollar uno a medida para cada cliente no escala, y los sistemas genéricos suelen cargar con funciones que nadie usa: la sobreadministración también es ineficiente. Faltaba una base modular única que pudiera personalizarse para cada cliente manteniendo sólo las funciones que realmente necesita.',
 		solution: [
 			'Diseñé el backend como monolito modular con 25 módulos (ventas, inventario, POS, facturación, fiscal, cuentas corrientes, tesorería, consignación, gastos, costos, producción, calidad, reportes, tienda online, etc.) que colaboran sólo mediante contratos públicos, verificados con pruebas de arquitectura.',
 			'Resolví reintentos y fallos parciales con idempotencia persistente, transacciones acotadas, outbox con worker y un checkout POS reanudable que no duplica cobros ante una respuesta perdida.',
-			'Contrato OpenAPI con cliente TypeScript generado; CI con lint, tipado, tests unitarios, de integración contra PostgreSQL real, de contratos y E2E con Playwright.',
+			'Contrato OpenAPI con cliente TypeScript generado; lint, tipado y tests unitarios, de integración contra PostgreSQL real, de contratos y E2E con Playwright, en CI o con un script local equivalente.',
 			'Despliegue por cliente: imágenes versionadas, un perfil YAML que habilita módulos y describe cómo trabaja el negocio, scripts de actualización con backup previo y restore, y publicación detrás de Cloudflare Tunnel.',
-			'Desde la v1.0 sumé a la instalación en producción reportes con margen real y gastos, y rediseñé la interfaz completa. La sincronización con Tiendanube (publicaciones, stock y pedidos) pasó el circuito en una tienda demo; producción con lotes y MRP y calidad están implementados, todavía sin uso productivo.',
+			'Desde la v1.0 sumé a la instalación en producción reportes con margen real y gastos, y rediseñé la interfaz completa. La sincronización con Tiendanube (publicaciones, stock y pedidos) pasó el circuito en una tienda demo; los módulos de fabricación (lotes, MRP y calidad) están implementados, todavía sin uso en una instalación real.',
 		],
 		impact: [
 			'Primera instalación productiva: un showroom de indumentaria infantil que vende en consignación, con POS, precios por código, etiquetas con código de barras impresas por Bluetooth, escaneo por cámara o lectora, catálogo con imágenes, liquidaciones y listados en PDF para consignantes.',
-			'Llevé el producto de la primera línea de código a producción en cuatro meses, con 14 versiones publicadas; en el primer mes de uso publiqué más de 60 versiones, de la v0.11 a la v1.17.',
+			'Llevé el producto de la primera línea de código a producción en cuatro meses; en el primer mes de uso publiqué más de 60 versiones, de la v0.11 a la v1.17.',
 		],
 		metrics: [
 			{ value: '25', label: 'módulos' },
-			{ value: '6.500+', label: 'tests' },
+			{ value: '6.500+', label: 'tests escritos' },
 			{ value: '250+', label: 'pull requests' },
 			{ value: '230+', label: 'migraciones' },
 		],
@@ -113,9 +113,9 @@ export const PROJECTS: Project[] = [
 		tagline: 'Plataforma de prospección comercial con extensión Chrome y backend propio.',
 		period: 'Noviembre 2025 – marzo 2026',
 		status: 'product',
-		statusLabel: 'Producto SaaS',
-		role: 'Desarrollador Full Stack & Automatización',
-		context: 'Producto propio.',
+		statusLabel: 'Cerrado en marzo de 2026',
+		role: 'Desarrollador Full Stack',
+		context: 'Producto SaaS propio.',
 		problem:
 			'Prospectar clientes en Instagram de forma manual es lento y difícil de medir: buscar audiencias, analizar perfiles y enviar mensajes sin perder el control de límites y resultados.',
 		solution: [
@@ -125,6 +125,7 @@ export const PROJECTS: Project[] = [
 		],
 		impact: [
 			'Convirtió un proceso manual de prospección en un flujo guiado con seguimiento de progreso, errores y límites.',
+			'Lo cerré en marzo de 2026: la extracción de datos dependía de contar con cuentas de Google e Instagram, y los controles de esas plataformas lo hicieron inviable.',
 		],
 		stack: ['FastAPI', 'MySQL', 'Redis', 'WebSockets', 'Selenium', 'Chrome MV3', 'OpenAI API', 'GitHub Releases'],
 		caseUrl: '/blog/beleadai-automatizacion-prospeccion/',
@@ -154,27 +155,27 @@ export const EXPERIENCE = [
 	{
 		period: 'Jul 2026 – actualidad',
 		title: 'Gestión — producto propio',
-		role: 'Full Stack · Arquitectura backend',
+		role: 'Desarrollador Full Stack',
 		summary:
 			'Diseño y desarrollo de un producto de gestión comercial modular. En producción desde noviembre de 2026 en un comercio minorista.',
 	},
 	{
 		period: 'Abr 2026 – actualidad',
 		title: 'Granalia — cliente',
-		role: 'Full Stack · cliente',
+		role: 'Desarrollador Full Stack',
 		summary:
 			'Sistema de gestión y facturación electrónica con ARCA para una fábrica de alimentos. Desarrollo, despliegue, soporte y evolución continua.',
 	},
 	{
 		period: 'Nov 2025 – Mar 2026',
 		title: 'BeLeadAI — producto propio',
-		role: 'Full Stack & Automatización',
-		summary: 'Plataforma de prospección con backend, colas, WebSockets y extensión Chrome MV3.',
+		role: 'Desarrollador Full Stack',
+		summary: 'Plataforma de prospección con backend, colas, WebSockets y extensión Chrome MV3. Cerrada en marzo de 2026.',
 	},
 	{
 		period: 'Sep – Oct 2024',
 		title: 'El Switcher — FAMAF',
-		role: 'Backend · Scrum Master',
+		role: 'Desarrollador Backend · Scrum Master',
 		summary: 'Aplicación multijugador en tiempo real desarrollada en equipo con Scrum y Jira; 95% de cobertura en backend.',
 	},
 ];

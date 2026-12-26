@@ -16,7 +16,7 @@ La operación necesitaba resolver tres problemas principales:
 
 - Reducir errores de carga manual en pedidos, clientes, productos y transportes.
 - Mantener un historial confiable aunque cambien precios, productos o datos fiscales.
-- Unificar gestión comercial, remitos internos y emisión fiscal legal en un mismo flujo.
+- Unificar gestión comercial, remitos y facturación electrónica en un mismo flujo.
 
 Para resolverlo, modelé el sistema alrededor de documentos comerciales, comprobantes fiscales, ítems, clientes, catálogos, listas de precios y lotes de emisión. Cada documento guarda snapshots históricos de los datos relevantes, de modo que una modificación futura en el catálogo no altere operaciones ya emitidas.
 
@@ -40,7 +40,7 @@ El sistema cubre el flujo comercial completo:
 - Login seguro con roles de administrador y operador.
 - Gestión de clientes, productos, transportes y listas de precios.
 - Carga de pedidos con descuentos, bonificaciones y notas.
-- Generación de remitos internos con numeración propia.
+- Generación de remitos con numeración propia.
 - Emisión fiscal de Factura A integrada con ARCA.
 - Notas de crédito asociadas a comprobantes autorizados.
 - Gestión de proveedores y compras de materia prima por producto y kilos.
@@ -68,8 +68,6 @@ En clientes y proveedores se incorporó consulta fiscal por CUIT contra ARCA par
 
 ### Carga y edición de listas de precios
 
-![Carga de lista de precios en Granalia](../../assets/Granalia/carga1.png)
-
 La carga de listas de precios permite subir archivos, revisar el contenido detectado y preparar una versión antes de activarla. Esto reduce errores de transcripción y mantiene trazabilidad sobre qué lista estaba vigente en cada operación.
 
 ![Revisión de lista de precios en Granalia](../../assets/Granalia/carga2.png)
@@ -78,25 +76,17 @@ La edición de listas permite corregir precios, presentaciones o datos asociados
 
 ### Creación de comprobantes
 
-![Creador de remitos y comprobantes fiscales de Granalia](../../assets/Granalia/creacion.png)
+El creador de comprobantes concentra el flujo de pedido: selección de cliente, transporte, productos, cantidades, descuentos, bonificaciones y tipo de documento. Desde esta pantalla se generan los remitos y las facturas que después se autorizan en ARCA. Antes de guardar se muestra una vista previa con cantidades, totales con y sin IVA, y advertencias si falta un producto, una presentación o la alícuota correspondiente.
 
-El creador de comprobantes concentra el flujo de pedido: selección de cliente, transporte, productos, cantidades, descuentos, bonificaciones y tipo de documento. Desde esta pantalla se resuelven remitos de gestión y, cuando corresponde, la emisión legal de facturas fiscales contra ARCA.
-
-El flujo soporta tres modos de trabajo: comprobante interno, factura declarada y pedido dividido. En el modo dividido, el usuario carga el pedido una sola vez y el sistema calcula la parte interna y la parte fiscal por cantidades, usando lista interna y lista declarada por separado. Antes de guardar se muestra una vista previa con cantidades, totales sin IVA, totales con IVA y advertencias si falta un producto, una presentación o la alícuota fiscal correspondiente.
-
-También se normaliza el domicilio fiscal cargado desde ARCA para que el PDF y el historial mantengan una lectura consistente. Las operaciones sensibles, como crear comprobantes fiscales o divididos, piden una contraseña adicional antes de persistir el documento.
+También se normaliza el domicilio fiscal cargado desde ARCA para que el PDF y el historial mantengan una lectura consistente. Las operaciones sensibles, como crear comprobantes fiscales, piden una contraseña adicional antes de persistir el documento.
 
 ### Historial y detalle de comprobantes
-
-![Historial de ventas y comprobantes en Granalia](../../assets/Granalia/historial_ventas.png)
 
 El listado de comprobantes funciona como historial operativo. Permite buscar remitos y documentos fiscales, revisar estados, descargar PDFs y acceder a acciones controladas según reglas de negocio, por ejemplo editar borradores o consultar facturas fiscales ya autorizadas.
 
 El detalle de comprobante muestra la composición completa del documento: cliente, transporte, ítems, totales y, si corresponde, datos fiscales y estado de autorización. Este caso de uso es clave para auditoría operativa, soporte comercial y verificación antes o después de emitir legalmente en ARCA.
 
 ### Estadísticas comerciales
-
-![Filtros de estadísticas comerciales en Granalia](../../assets/Granalia/estadistica_filtro.png)
 
 El módulo de estadísticas permite filtrar la información comercial por períodos y criterios operativos. Esta vista está restringida a administradores porque concentra indicadores sensibles del negocio.
 
@@ -200,10 +190,10 @@ La interfaz también fue ajustada para operación móvil: menú responsive, tabl
 
 ## Infraestructura
 
-El despliegue está preparado con Docker Compose, Caddy y PostgreSQL containerizado. Caddy sirve el frontend estático y actúa como reverse proxy hacia FastAPI. El backend expone health checks de vida y disponibilidad, logging estructurado y tiempos de respuesta por request mediante `X-Response-Time-Ms`.
+El sistema corre con Docker Compose, Caddy y PostgreSQL containerizado. Caddy sirve el frontend estático y actúa como reverse proxy hacia FastAPI. El backend expone health checks de vida y disponibilidad, logging estructurado y tiempos de respuesta por request mediante `X-Response-Time-Ms`.
 
 ## Resultado
 
-Granalia es un caso de sistema full-stack con dominio real, reglas comerciales complejas, integración fiscal productiva y necesidades operativas concretas. El valor técnico estuvo en convertir un flujo manual en una aplicación mantenible, auditable y preparada para producción.
+La empresa usa el sistema a diario desde abril de 2026: reemplazó planillas y procesos manuales, y emite Factura A y notas de crédito con CAE desde la misma herramienta. El valor técnico estuvo en convertir un flujo manual en una aplicación mantenible y auditable.
 
 El aprendizaje principal fue diseñar software alrededor de invariantes de negocio: un documento histórico no debe cambiar, una factura fiscal autorizada no debe editarse, un timeout no debe duplicar numeración y una operación sensible debe ser explícita.

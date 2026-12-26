@@ -136,9 +136,9 @@ La estrategia combina capas de pruebas que responden preguntas diferentes:
 - **Frontend:** Vitest y Testing Library para componentes y comportamiento.
 - **E2E:** Playwright contra una pila aislada con backend, base, almacenamiento y worker.
 
-GitHub Actions ejecuta lint, comprobaciones de tipos, tests, builds y controles de sincronización del contrato y del cliente generado. La cobertura Python se combina entre trabajos antes de aplicar el umbral configurado. Un umbral o una meta de cobertura no son una medición del resultado actual, por lo que no presento porcentajes como logro del proyecto.
+Los controles automáticos incluyen lint, comprobaciones de tipos, tests, builds y sincronización del contrato y del cliente generado. Hasta fines de noviembre de 2026 corrían en GitHub Actions; desde que la cuenta no puede usarlo, un script reproduce los mismos trabajos en local, sobre una copia limpia del commit. La cobertura Python se combina entre trabajos antes de aplicar el umbral configurado. Un umbral o una meta de cobertura no son una medición del resultado actual, por lo que no presento porcentajes como logro del proyecto.
 
-Desde fines de noviembre de 2026 GitHub Actions no ejecuta los trabajos del repositorio por falta de minutos de la cuenta, así que no presento ejecuciones recientes de CI como evidencia. La suite suma hoy más de 6.500 tests entre backend, frontend y E2E. Contarlos no equivale a certificar todos los escenarios de negocio: parte de los más recientes, como los de la tienda online y los gastos, están escritos y todavía no se ejecutaron, y no corrí la suite completa para preparar esta publicación.
+La suite suma hoy más de 6.500 tests entre backend, frontend y E2E. Contarlos no equivale a certificar todos los escenarios de negocio: parte de los más recientes, como los de la tienda online y los gastos, están escritos y todavía no se ejecutaron, y no corrí la suite completa para preparar esta publicación, así que no la presento como evidencia reciente.
 
 ## Gestión en producción
 
@@ -146,15 +146,15 @@ En noviembre de 2026 Gestión dejó de ser sólo un producto en desarrollo: la p
 
 ### Un perfil, no un fork
 
-El negocio usa sólo una parte de los módulos. Su perfil habilita catálogo, precios, stock por ubicación (exhibido y depósito), proveedoras como contrapartes, punto de venta con comprobante interno, consignación, gastos y reportes; el resto de los módulos se activa únicamente cuando lo exige una dependencia. Por ejemplo, Fiscal queda habilitado porque POS depende de él, pero sin puntos de venta fiscales configurados no se generan solicitudes ni CAE: el negocio decidió operar con comprobantes internos.
+El negocio usa sólo una parte de los módulos. Su perfil habilita catálogo, precios, stock por ubicación (exhibido y depósito), proveedoras como contrapartes, punto de venta, consignación, gastos y reportes; el resto de los módulos se activa únicamente cuando lo exige una dependencia.
 
 Desde la v1.0 el perfil también describe cómo trabaja el negocio: si vende artículos únicos o que se reponen, si atiende en mostrador o con cuentas de clientes, si usa lotes o si factura con ARCA. Las pantallas, el menú y los reportes se adaptan a esos rasgos, sin código específico por cliente.
 
 Que el perfil se valide contra la imagen de la versión antes de arrancar evita descubrir en producción una dependencia faltante.
 
-### Lo que agregó el uso real
+### De la puesta en producción al uso diario
 
-Poner el sistema frente a usuarias reales ordenó las prioridades. Entre las versiones v0.3.0 y v0.10.0 se sumaron, entre otras cosas:
+Preparar la puesta en producción ordenó las prioridades. Las versiones v0.3.0 a v0.10.0, publicadas en los días previos, sumaron entre otras cosas:
 
 - **Consignación:** acuerdos con consignantes, ingreso y devolución de prendas, acumulado por venta y liquidaciones que se registran como cuentas a pagar.
 - **Etiquetas y escaneo:** etiquetas de precio con código Code 128 configurables por empresa y alta de artículos en el mostrador con lectora o cámara del celular.
@@ -192,9 +192,7 @@ Las capturas siguientes son de la v1.17.1, la versión que hoy corre en producci
 
 ![Venta en curso en el mostrador de Gestión: prendas escaneadas con imagen, talle, edad y precio, y el total calculado por el servidor](../../assets/Gestion/pos-venta.webp)
 
-**Cobro y comprobante.** El cobro registra medio de pago, importe recibido y vuelto. Al confirmar, el checkout coordina la venta, el comprobante interno, la cobranza y el movimiento de fondos, cada uno en su módulo, y la pantalla enlaza esos hechos.
-
-![Venta cobrada: aviso con el vuelto y el comprobante interno emitido, artículos vendidos, total y pago en efectivo](../../assets/Gestion/pos-cobrada.webp)
+**Cobro y comprobante.** El cobro registra medio de pago, importe recibido y vuelto. Al confirmar, el checkout coordina la venta, el comprobante, la cobranza y el movimiento de fondos, cada uno en su módulo, y la pantalla enlaza esos hechos.
 
 **Cierre de caja.** El arqueo compara el efectivo contado con el esperado, que calcula Tesorería a partir del fondo inicial y los cobros de la sesión. Si la diferencia supera la tolerancia de la caja, el cierre queda pendiente de aprobación por otra persona.
 
@@ -240,7 +238,7 @@ La carga inicial (usuarias, artículos, stock, cajas y ventas históricas previa
 
 ### Lo que sigue sin estar demostrado
 
-La puesta en producción no cambia los límites descritos en este caso: este cliente no factura con ARCA, así que la integración fiscal de Gestión sigue sin homologación aprobada ni uso productivo. Tampoco certifica todos los módulos: el showroom usa una parte de la composición y los demás circuitos conservan el nivel de validación indicado más abajo.
+La puesta en producción no cambia los límites descritos en este caso: la integración fiscal de Gestión todavía no tiene la homologación aprobada ni uso productivo. Tampoco certifica todos los módulos: el showroom usa una parte de la composición y los demás circuitos conservan el nivel de validación indicado más abajo.
 
 ## Desafíos técnicos y decisiones de diseño
 
@@ -268,9 +266,9 @@ Los perfiles permiten seleccionar módulos sin eliminar su historia ni mantener 
 
 **Implementado y revisado estáticamente:** la base modular, la API y el cliente generado, las superficies frontend y los procesos comerciales, logísticos y financieros descritos. La revisión contrasta documentación vigente con código, configuración y pruebas; no equivale a ejecutar cada circuito.
 
-**Evidencia de ejecución acotada:** además del CI consultado, existe aceptación registrada de un conjunto de comandos POS con backend y PostgreSQL reales, datos sintéticos, recuperación de respuestas perdidas y recorridos en móvil, tablet y escritorio, en temas claro y oscuro. Esa evidencia no cubre el checkout completo ni certifica la aceptación visual de toda la aplicación.
+**Evidencia de ejecución acotada:** existe aceptación registrada de un conjunto de comandos POS con backend y PostgreSQL reales, datos sintéticos, recuperación de respuestas perdidas y recorridos en móvil, tablet y escritorio, en temas claro y oscuro. Esa evidencia no cubre el checkout completo ni certifica la aceptación visual de toda la aplicación.
 
-**En producción:** desde noviembre de 2026 en un comercio minorista con POS, catálogo, stock, consignación y comprobantes internos; hoy corre la v1.17.1, con reportes, costos y gastos habilitados ([detalle](#gestión-en-producción)).
+**En producción:** desde noviembre de 2026 en un comercio minorista con POS, catálogo, stock, consignación y comprobantes; hoy corre la v1.17.1, con reportes, costos y gastos habilitados ([detalle](#gestión-en-producción)).
 
 **Implementado, sin uso productivo:** Libro IVA, producción con lotes y MRP, calidad, retenciones y venta por la tienda online.
 

@@ -102,7 +102,7 @@ La parte importante es que Nginx tampoco escucha en una interfaz pública. Su co
 
 ## BeLeadAI
 
-BeLeadAI tiene una topología más compleja porque no es solo una API. El runtime productivo separa API, MySQL, Redis, migraciones, dispatchers y Cloudflared.
+BeLeadAI, que cerré en marzo de 2026, tenía una topología más compleja porque no era solo una API. El runtime productivo separaba API, MySQL, Redis, migraciones, dispatchers y Cloudflared.
 
 Servicios principales:
 
@@ -115,7 +115,7 @@ Servicios principales:
 - `dispatcher-projections`: reconstrucción de proyecciones para resultados y destinatarios.
 - `cloudflared`: túnel saliente para publicar la API.
 
-Este despliegue es especialmente útil para una extensión Chrome MV3. La extensión exige una API sobre HTTPS, pero el backend no necesita escuchar directamente en Internet. Cloudflare entrega HTTPS al cliente y enruta internamente hacia la API por túnel.
+Este despliegue fue especialmente útil para una extensión Chrome MV3. La extensión exigía una API sobre HTTPS, pero el backend no necesitaba escuchar directamente en Internet. Cloudflare entregaba HTTPS al cliente y enrutaba internamente hacia la API por túnel.
 
 ## Seguridad
 

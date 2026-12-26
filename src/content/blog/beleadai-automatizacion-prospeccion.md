@@ -2,11 +2,14 @@
 title: 'BeLeadAI: plataforma de prospección con backend, automatización y extensión Chrome'
 description: 'Arquitectura de una plataforma de prospección para Instagram con FastAPI, MySQL, Redis, colas, WebSockets, contratos públicos y extensión Chrome MV3.'
 pubDate: 'May 12 2026'
+updatedDate: 'Dec 25 2026'
 heroImage: '../../assets/BeLead/logoBeLead.png'
 heroImageCompact: true
 ---
 
-BeLeadAI es una plataforma de prospección comercial que combina backend, automatización y una extensión Chrome MV3. El producto permite convertir Instagram en una fuente de leads: extrae audiencias desde cuentas objetivo, analiza perfiles, selecciona destinatarios y encola campañas de mensajes desde el navegador del usuario.
+BeLeadAI fue una plataforma de prospección comercial que combinaba backend, automatización y una extensión Chrome MV3. El producto permitía convertir Instagram en una fuente de leads: extraía audiencias desde cuentas objetivo, analizaba perfiles, seleccionaba destinatarios y encolaba campañas de mensajes desde el navegador del usuario.
+
+> **Proyecto cerrado en marzo de 2026.** La extracción de datos dependía de contar con cuentas de Google e Instagram, y los controles de esas plataformas lo hicieron inviable. El artículo describe el sistema tal como funcionaba.
 
 La parte visible es una extensión simple de usar, pero por debajo hay un sistema backend con jobs, colas, límites, contratos de API, WebSockets, versionado, distribución y observabilidad.
 
@@ -267,7 +270,7 @@ El backend está construido con Python 3.11+, FastAPI, MySQL 8 y Redis. Redis se
 En Docker, la topología queda dividida en:
 
 - `app`: API FastAPI servida con Gunicorn y UvicornWorker.
-- `dispatcher`: scheduler y workers por cuenta.
+- `dispatcher-*`: tres procesos, uno para el scheduler y los workers por cuenta, otro para mantenimiento y otro para proyecciones.
 - `db`: MySQL.
 - `redis`: estado crítico y rate limiting.
 - `db-migrate`: migraciones.
@@ -361,6 +364,8 @@ La extensión se limita a publicar el cliente operativo. El backend privado conc
 
 ## Resultado
 
-BeLeadAI terminó siendo más que una extensión: es una plataforma de automatización comercial con backend privado, cliente distribuible, jobs asíncronos, límites, contratos de API, versionado, observabilidad y control operativo.
+BeLeadAI terminó siendo más que una extensión: fue una plataforma de automatización comercial con backend privado, cliente distribuible, jobs asíncronos, límites, contratos de API, versionado, observabilidad y control operativo.
 
-El mayor aprendizaje fue diseñar una frontera clara entre cliente y backend. La extensión debía ser simple de instalar y operar; el backend debía concentrar seguridad, cuotas, estado, ejecución de tareas sensibles y reglas de negocio.
+El proyecto se cerró por una dependencia externa, no por el sistema: sin cuentas de Google e Instagram estables no había datos que analizar.
+
+El mayor aprendizaje técnico fue diseñar una frontera clara entre cliente y backend. La extensión debía ser simple de instalar y operar; el backend debía concentrar seguridad, cuotas, estado, ejecución de tareas sensibles y reglas de negocio.
