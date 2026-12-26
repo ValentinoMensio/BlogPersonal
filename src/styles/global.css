@@ -36,7 +36,6 @@
 
 	--font-sans: 'Geist', system-ui, -apple-system, sans-serif;
 	--font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, monospace;
-	--font-atkinson: var(--font-sans);
 }
 
 *,
@@ -175,6 +174,10 @@ img {
 	cursor: zoom-in;
 	height: auto;
 	max-width: 100%;
+}
+
+a[href] img {
+	cursor: pointer;
 }
 
 .has-image-lightbox {

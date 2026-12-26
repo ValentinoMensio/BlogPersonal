@@ -5,7 +5,7 @@ import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/og-default.png';
 import { SITE_TITLE } from '../consts';
-import { Font, getImage } from 'astro:assets';
+import { getImage } from 'astro:assets';
 
 interface Props {
 	title: string;
@@ -34,8 +34,6 @@ const socialImageURL = new URL(socialImage.src, Astro.site);
 	href={new URL('rss.xml', Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
-
-<Font cssVariable="--font-atkinson" preload />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -121,6 +119,8 @@ const socialImageURL = new URL(socialImage.src, Astro.site);
 		}
 		const image = target.closest('img');
 		if (!image || image.closest('.image-lightbox')) return;
+		// Una imagen dentro de un enlace navega; sólo se amplían las imágenes sueltas.
+		if (image.closest('a[href]')) return;
 		event.preventDefault();
 		openLightbox(image);
 	});
