@@ -2,7 +2,7 @@
 title: 'Gestión: arquitectura modular para procesos empresariales consistentes'
 description: 'Diseño de un producto con FastAPI, React y PostgreSQL: límites de dominio, contratos OpenAPI, idempotencia, POS reanudable y pruebas automatizadas.'
 pubDate: 'Nov 09 2026'
-updatedDate: 'Dec 09 2026'
+updatedDate: 'Dec 25 2026'
 heroImage: '../../assets/Gestion/pos-venta.webp'
 heroImageZoom: true
 ---
@@ -11,7 +11,7 @@ Gestión es un producto empresarial modular y reutilizable que desarrollo para c
 
 Una venta, una entrega, una factura, una deuda y un cobro están relacionados, pero no son el mismo hecho. Modelarlos como si fueran una única operación vuelve difíciles las entregas parciales, las anulaciones y la recuperación ante errores. Esa separación es el punto de partida del proyecto.
 
-> **Actualización 09/12/2026:** Gestión está en producción desde el 25/11/2026 en un showroom de indumentaria infantil que vende en consignación. La instalación corre la v0.11.36, después de 37 versiones de la línea v0.11 surgidas del uso diario; la rama principal llegó a la v0.13.0 con reportes, costos, producción y calidad. El detalle está en [Gestión en producción](#gestión-en-producción) y en [Estado actual](#estado-actual-y-evolución-prevista).
+> **Actualización 25/12/2026:** Gestión está en producción desde el 25/11/2026 en un showroom de indumentaria infantil que vende en consignación. La instalación corre la v1.17.1, con reportes, costos, gastos y una interfaz rediseñada; en el primer mes de uso salieron más de 60 versiones. El detalle está en [Gestión en producción](#gestión-en-producción) y en [Estado actual](#estado-actual-y-evolución-prevista).
 >
 > Este caso presenta decisiones de ingeniería y capacidades revisadas a diciembre de 2026. El repositorio es privado: no se publica código interno ni documentación confidencial. Gestión y [Granalia](/blog/granalia-sistema-facturacion/) son proyectos diferentes; las experiencias productivas de Granalia no acreditan el estado de Gestión.
 
@@ -78,21 +78,22 @@ La revisión del código, contratos y pruebas confirma implementación para esto
 - **Abastecimiento y stock:** órdenes de compra, recepciones, documentos de proveedor, depósitos, ubicaciones, lotes, reservas, movimientos y conteos.
 - **Logística:** preparación, remitos, despacho, entrega, rechazos y devoluciones.
 - **Facturación y fiscal:** documentos, numeración, emisión, archivos y solicitudes de autorización fiscal; existe un adaptador ARCA para WSAA y WSFEv1.
-- **Finanzas y POS:** cuentas corrientes, cobranzas, retenciones sufridas en cobranzas, pagos a proveedores, imputaciones, antigüedad de saldos, reversas compensatorias, cuentas de tesorería, cajas, sesiones y checkout reanudable.
+- **Tienda online:** sincronización con Tiendanube de publicaciones, fotos y stock; los pedidos pagados se convierten en venta, comprobante y cobranza, con reintento por paso.
+- **Finanzas y POS:** gastos pagados en el momento, cuentas corrientes, cobranzas, retenciones sufridas en cobranzas, pagos a proveedores, imputaciones, antigüedad de saldos, reversas compensatorias, cuentas de tesorería, cajas, sesiones y checkout reanudable.
 - **Reportes:** ventas (con kilos y porcentajes), compras, finanzas, inventario y producción, con comparación contra otro período y tendencias mensuales, más el Libro IVA Ventas y Compras conciliable con «Mis Comprobantes» de ARCA.
 - **Costos:** costo promedio, stock valorizado, margen real y rotación en pesos.
 - **Producción y calidad:** recetas y órdenes de producción con su costo, lotes obligatorios con trazabilidad, MRP con reservas, faltantes y necesidades de compra, y planes de control con inspección de ingresos.
 - **Importación:** consignación por planilla (mercadería y saldos a consignantes) e historial de ventas y compras del sistema de origen, con su costo histórico, para que los reportes arranquen con datos.
 
-Reportes, costos, producción, calidad e importación están en la rama principal (v0.13.0) y todavía no forman parte de ninguna instalación productiva.
+Reportes, costos y gastos están habilitados en la instalación productiva. Producción, calidad y el Libro IVA están implementados, todavía sin uso productivo. La tienda online completó el circuito contra una tienda demo de Tiendanube, y ninguna instalación vende todavía por ese canal.
 
 En POS, el alcance operativo implementado contempla **efectivo y transferencia bancaria**. La existencia de un catálogo extensible de medios de pago no significa que estén integradas tarjetas, billeteras, cheques o pagos divididos.
 
 ### Una interfaz sobre hechos del servidor
 
-![Cobro en el mostrador de Gestión v0.11.36: total calculado por el servidor, medios de pago habilitados para la caja, importe recibido y vuelto](../../assets/Gestion/pos-cobro.webp)
+![Cobro en el mostrador de Gestión v1.17.1: total calculado por el servidor, medios de pago habilitados para la caja, importe recibido y vuelto](../../assets/Gestion/pos-cobro.webp)
 
-La captura proviene de un entorno de demostración aislado de la v0.11.36, con datos exclusivamente ficticios: productos, marcas, proveedoras e imágenes fueron inventados para este artículo. No muestra operaciones ni datos de ningún cliente.
+La captura proviene de un entorno de demostración aislado de la v1.17.1, con datos exclusivamente ficticios: productos, marcas, proveedoras e imágenes fueron inventados para este artículo. No muestra operaciones ni datos de ningún cliente.
 
 El trabajo de interfaz acompaña al modelo: el contexto comercial, los artículos y los totales deben representar el estado que reconoce el backend, no una segunda interpretación del negocio calculada en el navegador.
 
@@ -138,7 +139,7 @@ La estrategia combina capas de pruebas que responden preguntas diferentes:
 
 GitHub Actions ejecuta lint, comprobaciones de tipos, tests, builds y controles de sincronización del contrato y del cliente generado. La cobertura Python se combina entre trabajos antes de aplicar el umbral configurado. Un umbral o una meta de cobertura no son una medición del resultado actual, por lo que no presento porcentajes como logro del proyecto.
 
-Desde fines de noviembre de 2026 GitHub Actions no ejecuta los trabajos del repositorio por falta de minutos de la cuenta, así que no presento ejecuciones recientes de CI como evidencia. La suite suma hoy más de 4.900 tests entre backend, frontend y E2E; contarlos no equivale a certificar todos los escenarios de negocio, y no ejecuté nuevamente la suite completa para preparar esta publicación.
+Desde fines de noviembre de 2026 GitHub Actions no ejecuta los trabajos del repositorio por falta de minutos de la cuenta, así que no presento ejecuciones recientes de CI como evidencia. La suite suma hoy más de 6.500 tests entre backend, frontend y E2E. Contarlos no equivale a certificar todos los escenarios de negocio: parte de los más recientes, como los de la tienda online y los gastos, están escritos y todavía no se ejecutaron, y no corrí la suite completa para preparar esta publicación.
 
 ## Gestión en producción
 
@@ -146,7 +147,9 @@ En noviembre de 2026 Gestión dejó de ser sólo un producto en desarrollo: la p
 
 ### Un perfil, no un fork
 
-El negocio usa sólo una parte de los módulos. Su perfil habilita catálogo, precios, stock por ubicación (exhibido y depósito), proveedoras como contrapartes, punto de venta con comprobante interno y consignación; el resto de los módulos se activa únicamente cuando lo exige una dependencia. Por ejemplo, Fiscal queda habilitado porque POS depende de él, pero sin puntos de venta fiscales configurados no se generan solicitudes ni CAE: el negocio decidió operar con comprobantes internos.
+El negocio usa sólo una parte de los módulos. Su perfil habilita catálogo, precios, stock por ubicación (exhibido y depósito), proveedoras como contrapartes, punto de venta con comprobante interno, consignación, gastos y reportes; el resto de los módulos se activa únicamente cuando lo exige una dependencia. Por ejemplo, Fiscal queda habilitado porque POS depende de él, pero sin puntos de venta fiscales configurados no se generan solicitudes ni CAE: el negocio decidió operar con comprobantes internos.
+
+Desde la v1.0 el perfil también describe cómo trabaja el negocio: si vende artículos únicos o que se reponen, si atiende en mostrador o con cuentas de clientes, si usa lotes o si factura con ARCA. Las pantallas, el menú y los reportes se adaptan a esos rasgos, sin código específico por cliente.
 
 Que el perfil se valide contra la imagen de la versión antes de arrancar evita descubrir en producción una dependencia faltante.
 
@@ -169,19 +172,30 @@ Después de la puesta en producción, el uso diario marcó el ritmo: la línea v
 - **Consignantes:** listado de prendas de cada acuerdo descargable en PDF; una prenda única vendida se archiva sola y una devolución la reactiva.
 - **Mostrador:** descuento sobre el total del carrito.
 
+Con la v1.0, a mediados de diciembre, la instalación pasó a la rama principal del producto. Desde entonces se sumaron:
+
+- **Reportes y costos:** ventas con margen real, donde una prenda consignada cuesta la parte de la consignante, y resultado del mes.
+- **Gastos:** lo que se compra y se paga en el momento, con su comprobante y su salida de caja.
+- **Liquidaciones:** cuánto queda por pagar a cada consignante, con filtros y envío por WhatsApp.
+- **Interfaz nueva:** menú organizado por tarea, Inicio con accesos directos y pendientes, y tres tamaños de letra.
+
 Cada cambio siguió el mismo circuito: issue, rama, pull request con tests y una versión etiquetada.
 
 ### Recorrido por la versión en producción
 
-Las capturas siguientes son de la v0.11.36, la versión que hoy corre en producción, en un entorno de demostración aislado, con un inventario ficticio de una tienda de ropa infantil: los productos, las marcas, las proveedoras y las ilustraciones de las prendas son inventados. Muestran las mismas pantallas que usa el cliente, sin exponer sus datos.
+Las capturas siguientes son de la v1.17.1, la versión que hoy corre en producción, en un entorno de demostración aislado, con un inventario ficticio de una tienda de ropa infantil: los productos, las marcas, las proveedoras y las ilustraciones de las prendas son inventados. Muestran las mismas pantallas que usa el cliente, sin exponer sus datos.
+
+**Inicio.** Reúne los accesos a las tareas diarias, el dinero disponible, lo que se debe y lo que falta resolver.
+
+![Inicio de Gestión: accesos a mostrador, pagos, recepción de prendas, liquidaciones, precios y stock, saldo en caja y bancos, y pendientes](../../assets/Gestion/inicio.webp)
 
 **Venta en el mostrador.** La cajera escanea la etiqueta con una lectora o con la cámara del celular; cada código suma una unidad al carrito y el servidor recalcula el total con la lista de precios de la caja. Se puede aplicar un descuento por línea o sobre el total.
 
-![Venta en curso en el mostrador de Gestión: tres prendas escaneadas con imagen, talle, edad y precio, y el total calculado por el servidor](../../assets/Gestion/pos-venta.webp)
+![Venta en curso en el mostrador de Gestión: prendas escaneadas con imagen, talle, edad y precio, y el total calculado por el servidor](../../assets/Gestion/pos-venta.webp)
 
 **Cobro y comprobante.** El cobro registra medio de pago, importe recibido y vuelto. Al confirmar, el checkout coordina la venta, el comprobante interno, la cobranza y el movimiento de fondos, cada uno en su módulo, y la pantalla enlaza esos hechos.
 
-![Venta cobrada: resumen con artículos, pago en efectivo con vuelto y enlaces a la venta, el comprobante interno, la cobranza y el movimiento de tesorería](../../assets/Gestion/pos-cobrada.webp)
+![Venta cobrada: aviso con el vuelto y el comprobante interno emitido, artículos vendidos, total y pago en efectivo](../../assets/Gestion/pos-cobrada.webp)
 
 **Cierre de caja.** El arqueo compara el efectivo contado con el esperado, que calcula Tesorería a partir del fondo inicial y los cobros de la sesión. Si la diferencia supera la tolerancia de la caja, el cierre queda pendiente de aprobación por otra persona.
 
@@ -189,21 +203,21 @@ Las capturas siguientes son de la v0.11.36, la versión que hoy corre en producc
 
 **Catálogo con atributos e imágenes.** Cada prenda es un producto con su variante; el nombre de la variante se arma con los atributos de la empresa (talle, edad, sexo), el listado muestra la letra de su código de precio y las imágenes aparecen en listados, buscador y mostrador.
 
-![Listado de productos con miniaturas, marca, categoría y filtros](../../assets/Gestion/catalogo-productos.webp)
+![Listado de productos con miniaturas, letra, precio, categoría, talle, edad y sexo, y sus filtros](../../assets/Gestion/catalogo-productos.webp)
 
-![Ficha de producto con datos, precio de venta por letra, historial de auditoría y galería de imágenes](../../assets/Gestion/catalogo-producto.webp)
+![Ficha de producto con precio de venta por letra, galería de imágenes y variantes](../../assets/Gestion/catalogo-producto.webp)
 
 **Precios por código.** Cada letra tiene un monto en la lista de precios y las prendas siguen a su letra: cambiar el monto de una letra, o subir todas un porcentaje, reprecia todas las prendas que la usan sin tocarlas una por una. Opcionalmente, cada monto puede quedar referido a una cotización del dólar.
 
-![Códigos de precio: cada letra con su descripción, monto en la lista y cantidad de productos que la usan](../../assets/Gestion/codigos-precio.webp)
+![Códigos de precio: cada letra con su monto en la lista y la cantidad de productos que la usan](../../assets/Gestion/codigos-precio.webp)
 
 **Recepción de prendas.** Una fila por prenda, con tipo, detalle, marca, atributos y letra; el precio sale de la letra. Al confirmar, cada prenda queda dada de alta como producto con su variante, en stock a nombre de la consignante o como stock propio.
 
-![Recibir prendas de una consignante: filas con tipo, detalle, marca, edad, sexo, letra y precio, y el total a precio de venta](../../assets/Gestion/recibir-prendas.webp)
+![Recibir prendas de una consignante: filas con tipo, detalle, marca, talle, edad, sexo, letra y precio, y el total a precio de venta](../../assets/Gestion/recibir-prendas.webp)
 
 **Stock disponible.** El listado de existencias muestra qué es cada prenda, su letra, precio, fecha de carga y si es propia o consignada, con los mismos filtros que el resto del programa y orden por cualquier columna.
 
-![Stock disponible con fecha de carga, artículo, letra, precio, categoría, marca, atributos y proveedor de cada prenda](../../assets/Gestion/stock-disponible.webp)
+![Stock disponible con fecha de carga, artículo, letra, precio, talle, edad, sexo y proveedor de cada prenda](../../assets/Gestion/stock-disponible.webp)
 
 **Etiquetas con código de barras.** Las etiquetas se generan con el precio vigente de la lista elegida, la letra del código de precio y un código Code 128 que después lee el mostrador. Se imprimen directo por Bluetooth en una impresora térmica portátil desde Chrome, o se descargan como imágenes al ancho exacto de su cabezal.
 
@@ -213,7 +227,11 @@ Las capturas siguientes son de la v0.11.36, la versión que hoy corre en producc
 
 ![Stock consignado por consignante con unidades recibidas, vendidas, devueltas y disponibles](../../assets/Gestion/consignacion-stock.webp)
 
-![Liquidación a una consignante: ventas liquidadas, porcentaje, importe para la consignante y para la empresa, y deuda saldada](../../assets/Gestion/consignacion-liquidacion.webp)
+![Liquidación a una consignante: prendas, total vendido, importe para la consignante, comisión de la empresa y pago registrado](../../assets/Gestion/consignacion-liquidacion.webp)
+
+**Reportes.** El reporte de ventas muestra lo vendido y el margen del período, y los ordena por categoría, marca u otros criterios. Se puede comparar con otro período y exportar.
+
+![Reporte de ventas: venta neta, cantidad de ventas, margen, y las categorías y marcas más vendidas del período](../../assets/Gestion/reportes-ventas.webp)
 
 ### Despliegue y operación
 
@@ -223,7 +241,7 @@ La carga inicial (usuarias, artículos, stock, cajas y ventas históricas previa
 
 ### Lo que sigue sin estar demostrado
 
-La puesta en producción no cambia los límites descritos en este caso: este cliente no factura con ARCA, así que la integración fiscal de Gestión sigue sin homologación ni uso productivo. Tampoco certifica todos los módulos: el showroom usa una parte de la composición y los demás circuitos conservan el nivel de validación indicado más abajo.
+La puesta en producción no cambia los límites descritos en este caso: este cliente no factura con ARCA, así que la integración fiscal de Gestión sigue sin homologación aprobada ni uso productivo. Tampoco certifica todos los módulos: el showroom usa una parte de la composición y los demás circuitos conservan el nivel de validación indicado más abajo.
 
 ## Desafíos técnicos y decisiones de diseño
 
@@ -241,7 +259,7 @@ La emisión distingue reserva de número y snapshot, generación del archivo y f
 
 La frontera fiscal separa el documento económico de la autorización externa. El adaptador ARCA implementado resuelve comunicación con WSAA y WSFEv1 detrás de un contrato, junto con mecanismos de consulta ante respuestas inciertas.
 
-El límite es importante: **la homologación contra ARCA real y la habilitación productiva no están acreditadas**. También existen restricciones y trabajo pendiente en recuperación fiscal. Las pruebas con un proveedor simulado permiten verificar parte del flujo interno, pero no demuestran interoperabilidad fiscal real.
+El 25/12/2026 el circuito autorizó por primera vez facturas y notas de crédito A y B en el ambiente de homologación de ARCA, incluida la recuperación de una respuesta perdida sin duplicar el comprobante. El límite es importante: **la homologación todavía no está aprobada y no hay habilitación productiva**. Antes hay que resolver la numeración después de ciertos rechazos y el PDF del comprobante.
 
 ### Evolucionar sin bifurcar el producto
 
@@ -253,11 +271,11 @@ Los perfiles permiten seleccionar módulos sin eliminar su historia ni mantener 
 
 **Evidencia de ejecución acotada:** además del CI consultado, existe aceptación registrada de un conjunto de comandos POS con backend y PostgreSQL reales, datos sintéticos, recuperación de respuestas perdidas y recorridos en móvil, tablet y escritorio, en temas claro y oscuro. Esa evidencia no cubre el checkout completo ni certifica la aceptación visual de toda la aplicación.
 
-**En producción:** desde noviembre de 2026 en un comercio minorista con POS, catálogo, stock, consignación y comprobantes internos; hoy corre la v0.11.36 ([detalle](#gestión-en-producción)).
+**En producción:** desde noviembre de 2026 en un comercio minorista con POS, catálogo, stock, consignación y comprobantes internos; hoy corre la v1.17.1, con reportes, costos y gastos habilitados ([detalle](#gestión-en-producción)).
 
-**Implementado en la rama principal, sin uso productivo:** reportes y Libro IVA, costos, producción con lotes y MRP, calidad, retenciones e importadores (v0.13.0). Están cubiertos por tests, pero ningún cliente los usa todavía.
+**Implementado, sin uso productivo:** Libro IVA, producción con lotes y MRP, calidad, retenciones y venta por la tienda online.
 
-**Pendiente de validación:** aceptación integrada y visual de los workflows que ese cliente no usa (logística, compras, facturación fiscal, cuentas corrientes completas, reportes, costos y producción) y homologación fiscal con ARCA. No atribuyo métricas comerciales que no estén demostradas.
+**Pendiente de validación:** aceptación integrada y visual de los workflows que ese cliente no usa (logística, compras, facturación fiscal, cuentas corrientes completas y producción) y aprobación de la homologación con ARCA. No atribuyo métricas comerciales que no estén demostradas.
 
 **Planificado:** operación offline/PWA, perfiles comerciales finales e integraciones bancarias. La conciliación bancaria, pagos divididos y medios de pago integrados tampoco deben inferirse de la infraestructura existente. Las ampliaciones de recuperación financiera tienen diseño aprobado en ciertos alcances, pero eso no las convierte en funcionalidades disponibles.
 

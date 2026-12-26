@@ -1,5 +1,5 @@
 // Fuente única del contenido de perfil y proyectos que usan Inicio, Proyectos y Sobre mí.
-// Las cifras se relevaron de los repositorios el 2026-12-09; actualizarlas aquí.
+// Las cifras se relevaron de los repositorios el 2026-12-25; actualizarlas aquí.
 import type { ImageMetadata } from 'astro';
 import GestionShot from '../assets/Gestion/pos-venta.webp';
 import GranaliaShot from '../assets/Granalia/panel_gestion.png';
@@ -19,8 +19,8 @@ export const QUICK_FACTS = [
 
 export const HIGHLIGHTS = [
 	{ value: '2', label: 'sistemas en producción', detail: 'usados a diario por clientes reales' },
-	{ value: '23', label: 'módulos de dominio', detail: 'en el monolito modular de Gestión' },
-	{ value: '4.900+', label: 'tests automatizados', detail: 'unitarios, integración, contratos y E2E' },
+	{ value: '25', label: 'módulos de dominio', detail: 'en el monolito modular de Gestión' },
+	{ value: '6.500+', label: 'tests automatizados', detail: 'unitarios, integración, contratos y E2E' },
 	{ value: 'ARCA', label: 'facturación fiscal', detail: 'Factura A y notas de crédito con CAE en producción' },
 ];
 
@@ -50,32 +50,32 @@ export const PROJECTS: Project[] = [
 		tagline: 'Producto de gestión comercial modular, en producción desde noviembre de 2026.',
 		period: 'Julio 2026 – actualidad',
 		status: 'production',
-		statusLabel: 'En producción · v0.11.36',
+		statusLabel: 'En producción · v1.17.1',
 		role: 'Desarrollador Full Stack · Arquitectura backend',
 		context: 'Producto propio. Repositorio privado.',
 		problem:
 			'Cada negocio necesita un sistema adaptado a su forma de trabajar, pero desarrollar uno a medida para cada cliente no escala, y los sistemas genéricos suelen cargar con funciones que nadie usa: la sobreadministración también es ineficiente. Faltaba una base modular única que pudiera personalizarse para cada cliente manteniendo sólo las funciones que realmente necesita.',
 		solution: [
-			'Diseñé el backend como monolito modular con 23 módulos de dominio (ventas, inventario, POS, facturación, fiscal, cuentas corrientes, tesorería, consignación, costos, producción, calidad, reportes, etc.) que colaboran sólo mediante contratos públicos, verificados con pruebas de arquitectura.',
+			'Diseñé el backend como monolito modular con 25 módulos (ventas, inventario, POS, facturación, fiscal, cuentas corrientes, tesorería, consignación, gastos, costos, producción, calidad, reportes, tienda online, etc.) que colaboran sólo mediante contratos públicos, verificados con pruebas de arquitectura.',
 			'Resolví reintentos y fallos parciales con idempotencia persistente, transacciones acotadas, outbox con worker y un checkout POS reanudable que no duplica cobros ante una respuesta perdida.',
 			'Contrato OpenAPI con cliente TypeScript generado; CI con lint, tipado, tests unitarios, de integración contra PostgreSQL real, de contratos y E2E con Playwright.',
-			'Despliegue por cliente: imágenes versionadas, un perfil YAML que habilita módulos, scripts de actualización con backup previo y restore, y publicación detrás de Cloudflare Tunnel.',
-			'En la rama principal (v0.13.0) sumé reportes de ventas, compras, finanzas e inventario con comparación entre períodos, Libro IVA conciliable con ARCA, costo promedio y margen real, y producción con recetas, lotes y MRP; todavía sin uso productivo.',
+			'Despliegue por cliente: imágenes versionadas, un perfil YAML que habilita módulos y describe cómo trabaja el negocio, scripts de actualización con backup previo y restore, y publicación detrás de Cloudflare Tunnel.',
+			'Desde la v1.0 sumé a la instalación en producción reportes con margen real y gastos, y rediseñé la interfaz completa. La sincronización con Tiendanube (publicaciones, stock y pedidos) pasó el circuito en una tienda demo; producción con lotes y MRP y calidad están implementados, todavía sin uso productivo.',
 		],
 		impact: [
 			'Primera instalación productiva: un showroom de indumentaria infantil que vende en consignación, con POS, precios por código, etiquetas con código de barras impresas por Bluetooth, escaneo por cámara o lectora, catálogo con imágenes, liquidaciones y listados en PDF para consignantes.',
-			'Llevé el producto de la primera línea de código a producción en cuatro meses, con 14 versiones publicadas; en las dos semanas siguientes publiqué otras 37 versiones de la línea en producción (v0.11) a partir del uso diario.',
+			'Llevé el producto de la primera línea de código a producción en cuatro meses, con 14 versiones publicadas; en el primer mes de uso publiqué más de 60 versiones, de la v0.11 a la v1.17.',
 		],
 		metrics: [
-			{ value: '23', label: 'módulos' },
-			{ value: '4.900+', label: 'tests' },
-			{ value: '140+', label: 'pull requests' },
-			{ value: '200+', label: 'migraciones' },
+			{ value: '25', label: 'módulos' },
+			{ value: '6.500+', label: 'tests' },
+			{ value: '250+', label: 'pull requests' },
+			{ value: '230+', label: 'migraciones' },
 		],
 		stack: ['Python', 'FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Alembic', 'React', 'TypeScript', 'TanStack Query', 'OpenAPI', 'Docker', 'MinIO', 'Pytest', 'Playwright'],
 		caseUrl: '/blog/gestion-arquitectura-modular/',
 		featured: true,
-		image: { src: GestionShot, alt: 'Venta en el mostrador de Gestión v0.11.36 con datos ficticios' },
+		image: { src: GestionShot, alt: 'Venta en el mostrador de Gestión v1.17.1 con datos ficticios' },
 	},
 	{
 		slug: 'granalia',
