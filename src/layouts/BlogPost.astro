@@ -1,14 +1,20 @@
 ---
 import { Image } from 'astro:assets';
+import type { MarkdownHeading } from 'astro';
 import type { CollectionEntry } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 
-type Props = CollectionEntry<'blog'>['data'];
+type Props = CollectionEntry<'blog'>['data'] & {
+	headings: MarkdownHeading[];
+	readingMinutes: number;
+};
 
-const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, heroImageCompact } = Astro.props;
+const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, heroImageCompact, headings, readingMinutes } =
+	Astro.props;
+const tocHeadings = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 ---
 
 <html lang="es">
@@ -18,10 +24,12 @@ const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, hero
 			main {
 				width: calc(100% - 2em);
 				max-width: 100%;
-				margin: 0;
+				margin: 0 auto;
 			}
 			.hero-image {
 				border-radius: 12px;
+				margin: 0 auto;
+				max-width: 1020px;
 				overflow: hidden;
 				width: 100%;
 			}
@@ -36,7 +44,6 @@ const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, hero
 				transform-origin: center center;
 			}
 			.hero-image--compact {
-				margin: 0 auto;
 				max-width: 620px;
 			}
 			.prose {
@@ -53,7 +60,10 @@ const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, hero
 				line-height: 1;
 			}
 			.title h1 {
+				font-size: clamp(1.9rem, 5vw, 3.2rem);
+				line-height: 1.1;
 				margin: 0 0 0.5em 0;
+				text-wrap: balance;
 			}
 			.date {
 				margin-bottom: 0.5em;
@@ -61,6 +71,50 @@ const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, hero
 			}
 			.last-updated-on {
 				font-style: italic;
+			}
+			.date {
+				line-height: 1.5;
+				text-wrap: balance;
+			}
+			.toc {
+				background: var(--bg-surface);
+				border: 1px solid var(--border);
+				border-radius: var(--radius-md);
+				margin-bottom: 2.5rem;
+			}
+			.toc summary {
+				color: var(--text-primary);
+				cursor: pointer;
+				font-weight: 600;
+				padding: 0.7rem 1.25rem;
+			}
+			.toc ul {
+				list-style: none;
+				margin: 0;
+				padding: 0 1.25rem 1rem;
+			}
+			.toc a {
+				color: var(--text-secondary);
+				display: block;
+				font-size: 0.95rem;
+				line-height: 1.4;
+				padding: 0.45rem 0;
+			}
+			.toc a:hover {
+				color: var(--accent-light);
+			}
+			.toc .toc-sub a {
+				font-size: 0.88rem;
+				padding-left: 1.25rem;
+			}
+			@media (max-width: 720px) {
+				.prose {
+					max-width: 100%;
+					padding: 1em 0;
+				}
+				.toc a {
+					padding: 0.7rem 0;
+				}
 			}
 		</style>
 	</head>
@@ -76,7 +130,7 @@ const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, hero
 				<div class="prose">
 					<div class="title">
 						<div class="date">
-							<FormattedDate date={pubDate} />
+							<FormattedDate date={pubDate} /> · {readingMinutes} min de lectura
 							{
 								updatedDate && (
 									<div class="last-updated-on">
@@ -88,6 +142,22 @@ const { title, description, pubDate, updatedDate, heroImage, heroImageZoom, hero
 						<h1>{title}</h1>
 						<hr />
 					</div>
+					{
+						tocHeadings.length > 5 && (
+							<details class="toc">
+								<summary>Contenido del artículo</summary>
+								<nav aria-label="Contenido del artículo">
+									<ul>
+										{tocHeadings.map((heading) => (
+											<li class:list={[heading.depth === 3 && 'toc-sub']}>
+												<a href={`#${heading.slug}`}>{heading.text}</a>
+											</li>
+										))}
+									</ul>
+								</nav>
+							</details>
+						)
+					}
 					<slot />
 				</div>
 			</article>

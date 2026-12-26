@@ -4,7 +4,6 @@ description: 'Diseño de un producto con FastAPI, React y PostgreSQL: límites d
 pubDate: 'Nov 09 2026'
 updatedDate: 'Dec 25 2026'
 heroImage: '../../assets/Gestion/pos-venta.webp'
-heroImageZoom: true
 ---
 
 Gestión es un producto empresarial modular y reutilizable que desarrollo para conectar procesos comerciales, inventario, logística, facturación y finanzas. El desafío no es solamente ofrecer pantallas para cargar datos: es conseguir que una operación conserve su significado cuando intervienen varios dominios, aparecen reintentos o cambian los datos maestros.

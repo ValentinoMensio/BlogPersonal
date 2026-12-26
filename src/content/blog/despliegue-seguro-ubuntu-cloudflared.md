@@ -2,7 +2,7 @@
 title: 'Despliegue seguro con Ubuntu Server, Docker y Cloudflared'
 description: 'Cómo desplegué proyectos web en un servidor propio usando Ubuntu Server, Docker Compose, Caddy, Nginx y Cloudflared, evitando exponer puertos y servicios internos.'
 pubDate: 'May 14 2026'
-heroImage: '../../assets/blog-placeholder-4.jpg'
+heroImage: '../../assets/Despliegue/cover.webp'
 ---
 
 En los proyectos Granalia, BeLeadAI y este blog usé una estrategia de despliegue pensada para reducir superficie de ataque: ejecutar los servicios en Ubuntu Server y publicar la aplicación mediante Cloudflared, sin abrir directamente los puertos web del servidor a Internet.

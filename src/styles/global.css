@@ -14,7 +14,7 @@
 
 	--text-primary: #f0f2f5;
 	--text-secondary: #8b94a6;
-	--text-muted: #4a5263;
+	--text-muted: #7c869b;
 
 	--accent: #6366f1;
 	--accent-light: #818cf8;
@@ -322,6 +322,11 @@ input {
 	margin-bottom: 2em;
 }
 
+/* Deja lugar para el encabezado fijo al saltar desde el índice. */
+.prose :is(h2, h3) {
+	scroll-margin-top: 5rem;
+}
+
 @media (max-width: 720px) {
 	body {
 		font-size: 16px;
@@ -337,6 +342,10 @@ input {
 
 	.section {
 		margin-top: 3.5rem;
+	}
+
+	.prose :is(h2, h3) {
+		scroll-margin-top: 7.5rem;
 	}
 }
 
